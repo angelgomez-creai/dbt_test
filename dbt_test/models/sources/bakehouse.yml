@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: bakehouse
+    description: Catalog Samples bakehouse schema (read-only)
+    database: "{{ var('source_catalog') }}"
+    schema: "{{ var('source_schema') }}"
+    tables:
+      - name: media_customer_reviews
+      - name: media_gold_reviews_chunked
+      - name: sales_customers
+      - name: sales_franchises
+      - name: sales_suppliers
+      - name: sales_transactions

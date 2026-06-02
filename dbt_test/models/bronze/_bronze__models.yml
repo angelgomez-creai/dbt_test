@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: bronze_media_customer_reviews
+    description: Bronze copy of samples.bakehouse.media_customer_reviews
+    columns:
+      - name: franchiseID
+        tests:
+          - not_null
+      - name: _bronze_loaded_at
+        tests:
+          - not_null
+
+  - name: bronze_media_gold_reviews_chunked
+    description: Bronze copy of samples.bakehouse.media_gold_reviews_chunked
+    columns:
+      - name: franchiseID
+        tests:
+          - not_null
+      - name: _bronze_loaded_at
+        tests:
+          - not_null
+
+  - name: bronze_sales_customers
+    description: Bronze copy of samples.bakehouse.sales_customers
+    columns:
+      - name: customerID
+        tests:
+          - not_null
+          - unique
+      - name: _bronze_loaded_at
+        tests:
+          - not_null
+
+  - name: bronze_sales_franchises
+    description: Bronze copy of samples.bakehouse.sales_franchises
+    columns:
+      - name: franchiseID
+        tests:
+          - not_null
+          - unique
+      - name: _bronze_loaded_at
+        tests:
+          - not_null
+
+  - name: bronze_sales_suppliers
+    description: Bronze copy of samples.bakehouse.sales_suppliers
+    columns:
+      - name: supplierID
+        tests:
+          - not_null
+          - unique
+      - name: _bronze_loaded_at
+        tests:
+          - not_null
+
+  - name: bronze_sales_transactions
+    description: Bronze copy of samples.bakehouse.sales_transactions
+    columns:
+      - name: transactionID
+        tests:
+          - not_null
+          - unique
+      - name: _bronze_loaded_at
+        tests:
+          - not_null

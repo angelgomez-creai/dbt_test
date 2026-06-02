@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: silver_sales_customers
+    description: Cleansed customer dimension
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+
+  - name: silver_sales_franchises
+    description: Cleansed franchise dimension
+    columns:
+      - name: franchise_id
+        tests:
+          - unique
+          - not_null
+      - name: supplier_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('silver_sales_suppliers')
+                field: supplier_id
+
+  - name: silver_sales_suppliers
+    description: Cleansed supplier dimension
+    columns:
+      - name: supplier_id
+        tests:
+          - unique
+          - not_null
+
+  - name: silver_sales_transactions
+    description: Cleansed sales transactions
+    columns:
+      - name: transaction_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('silver_sales_customers')
+                field: customer_id
+      - name: franchise_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('silver_sales_franchises')
+                field: franchise_id
+
+  - name: silver_media_customer_reviews
+    description: Cleansed customer reviews
+    columns:
+      - name: franchise_id
+        tests:
+          - not_null
+
+  - name: silver_media_reviews_chunked
+    description: Cleansed chunked review text
+    columns:
+      - name: franchise_id
+        tests:
+          - not_null
+
+  - name: silver_int_transactions_enriched
+    description: Transactions enriched with customer, franchise, and supplier attributes
+
+  - name: silver_int_franchise_reviews
+    description: Reviews enriched with franchise attributes

@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: gold_dim_franchises
+    description: Franchise dimension with supplier and review summary metrics
+    columns:
+      - name: franchise_id
+        tests:
+          - unique
+          - not_null
+
+  - name: gold_dim_customers
+    description: Customer dimension with lifetime order metrics
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+
+  - name: gold_fct_sales_daily
+    description: Daily sales aggregates by franchise and product
+    columns:
+      - name: sales_daily_key
+        tests:
+          - unique
+          - not_null
+
+  - name: gold_fct_reviews_by_franchise
+    description: Monthly review aggregates by franchise
+    columns:
+      - name: review_month_key
+        tests:
+          - unique
+          - not_null
+
+  - name: gold_franchise_360
+    description: Franchise consumption mart combining sales and review metrics
+    columns:
+      - name: franchise_id
+        tests:
+          - unique
+          - not_null
